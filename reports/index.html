@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collect your audit report — SiteFix Audits</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1a1d21}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px}
+.card{background:#fff;border:1px solid #e2e6ea;border-radius:14px;padding:24px}
+label{font-weight:600;display:block;margin:0 0 6px}
+input{width:100%;padding:12px;border:1px solid #c4ccd4;border-radius:8px;font-size:16px}
+button{background:#0b6e4f;color:#fff;border:0;font-weight:700;padding:12px 20px;border-radius:8px;font-size:16px;margin-top:12px;cursor:pointer}
+#out{margin-top:18px;font-size:15px}
+#out a{color:#08573f;font-weight:700}
+small{color:#525b66}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 style="font-size:24px">Collect your report</h1>
+<p>Enter the email address you used at checkout. If your report is ready, you'll get the link here.</p>
+<div class="card">
+<label for="email">Checkout email</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@yourbusiness.co.uk">
+<button id="go" type="button">Find my report</button>
+<div id="out"></div>
+</div>
+<p><small>Reports are normally ready within 24 hours of payment. Problems? Email <a href="mailto:code.kenneth.cho@protonmail.com">code.kenneth.cho@protonmail.com</a> with your Stripe receipt.</small></p>
+<p><small><a href="../">← Back to SiteFix Audits</a></small></p>
+</div>
+<script>
+document.getElementById('go').addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const out = document.getElementById('out');
+  out.textContent = 'Looking…';
+  try {
+    const r = await fetch('../reports.json', {cache:'no-store'});
+    const map = await r.json();
+    const path = map[email];
+    out.innerHTML = path
+      ? 'Your report is ready: <a href="../' + path + '">open your Website Fix-List Audit</a>'
+      : 'No report found for that email yet. Reports are ready within 24 hours of payment — if you paid more than 24 hours ago, email code.kenneth.cho@protonmail.com.';
+  } catch (e) {
+    out.textContent = 'Could not load the report index. Please try again in a few minutes.';
+  }
+});
+</script>
+</body>
+</html>
